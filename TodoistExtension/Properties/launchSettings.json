@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "TodoistExtension (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "TodoistExtension (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
+

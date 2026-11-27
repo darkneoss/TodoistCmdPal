@@ -1,0 +1,26 @@
+# Visual Studio / .NET build output
+.vs/
+bin/
+obj/
+x64/
+ARM64/
+AppPackages/
+BundleArtifacts/
+*.user
+*.suo
+*.msix
+*.appx
+*.pfx
+
+# NOTE: Properties/launchSettings.json and *.pubxml are intentionally NOT ignored:
+# the Command Palette docs require them for others to deploy the extension.
+
+# Local secrets (todoist_token for curl checks; the extension stores its token at runtime, never here)
+*.local.json
+.env
+
+# Sideload kit copied next to the repo for the Windows 11 test PC (built and signed on the build box)
+TodoistCmdPal-dist/
+
+# Internal design docs and plans (machine names, paths, workflow) stay local and out of the public repo
+docs/superpowers/
