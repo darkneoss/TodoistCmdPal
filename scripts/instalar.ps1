@@ -99,7 +99,7 @@ $certificate.Dispose()
 Write-Step "Installing the extension ($arch)"
 # The package is self-contained .NET 10 with no PackageDependency entries, so there is nothing else to install.
 Add-AppxPackage -Path $msix -ForceApplicationShutdown
-$pkg = Get-AppxPackage -Name 'darkneoss.TodoistCmdPal'
+$pkg = Get-AppxPackage -Name 'darkneoss.TodoistforCommandPalette'
 if (-not $pkg -or $pkg.Status -ne 'Ok') { throw 'The extension did not install correctly (Get-AppxPackage shows no Status=Ok).' }
 Write-Host "Installed: $($pkg.PackageFullName)  Status=$($pkg.Status)" -ForegroundColor Green
 

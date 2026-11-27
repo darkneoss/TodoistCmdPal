@@ -20,7 +20,7 @@ Build with the .NET SDK, not Visual Studio 2022's `msbuild.exe`: its .NET Framew
 ```powershell
 dotnet build TodoistExtension.sln -p:Configuration=Debug -p:Platform=x64
 Add-AppxPackage -Register .\TodoistExtension\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\AppxManifest.xml
-Get-AppxPackage darkneoss.TodoistCmdPal   # expect Status: Ok
+Get-AppxPackage darkneoss.TodoistforCommandPalette   # expect Status: Ok
 ```
 
 Use `-p:Platform=ARM64` and the matching `win-arm64` output folder on ARM machines. Visual Studio 2026's **Deploy** performs the registration step.

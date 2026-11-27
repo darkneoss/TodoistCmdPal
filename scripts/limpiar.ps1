@@ -22,20 +22,26 @@ if (-not $state) { Write-Warning 'No state.json found: removing the extension an
 
 Write-Step 'Removing the extension and its settings'
 $packagesRoot = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Packages'))
-$pkg = Get-AppxPackage -Name 'darkneoss.TodoistCmdPal'
-if ($pkg) {
-    $settingsDirs = @(Join-Path $packagesRoot $pkg.PackageFamilyName)
-    Remove-AppxPackage -Package $pkg.PackageFullName
-    Write-Host "Removed $($pkg.PackageFullName)"
-} else {
-    $settingsDirs = @(Get-ChildItem -LiteralPath $packagesRoot -Directory -Filter 'darkneoss.TodoistCmdPal_*' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-    Write-Host 'The extension was not installed.'
+# darkneoss.TodoistCmdPal is the pre-Store test identity (0.1.x); remove it too if it is still installed.
+$packageNames = @('darkneoss.TodoistforCommandPalette', 'darkneoss.TodoistCmdPal')
+$settingsDirs = @()
+foreach ($name in $packageNames) {
+    $pkg = Get-AppxPackage -Name $name
+    if ($pkg) {
+        $settingsDirs += Join-Path $packagesRoot $pkg.PackageFamilyName
+        Remove-AppxPackage -Package $pkg.PackageFullName
+        Write-Host "Removed $($pkg.PackageFullName)"
+    } else {
+        $settingsDirs += @(Get-ChildItem -LiteralPath $packagesRoot -Directory -Filter "$($name)_*" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
+        Write-Host "$name was not installed."
+    }
 }
 foreach ($settingsDir in $settingsDirs) {
     $resolved = [IO.Path]::GetFullPath($settingsDir)
+    $leaf = [IO.Path]::GetFileName($resolved)
     # Validate the final absolute target before recursive deletion.
     if ([IO.Path]::GetDirectoryName($resolved) -ne $packagesRoot -or
-        [IO.Path]::GetFileName($resolved) -notlike 'darkneoss.TodoistCmdPal_*') {
+        -not ($packageNames | Where-Object { $leaf -like "$($_)_*" })) {
         throw "Refusing unexpected settings path: $resolved"
     }
     if (Test-Path -LiteralPath $resolved) {
